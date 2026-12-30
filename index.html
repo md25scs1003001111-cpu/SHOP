@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOP — Modern Everyday Storefront</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SHOP home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-text">SHOP</span>
+      </a>
+
+      <nav class="category-nav" aria-label="Product categories" id="category-tabs">
+        <button class="cat-tab active" data-category="All" type="button">All</button>
+        <button class="cat-tab" data-category="Apparel" type="button">Apparel</button>
+        <button class="cat-tab" data-category="Accessories" type="button">Accessories</button>
+        <button class="cat-tab" data-category="Home" type="button">Home</button>
+        <button class="cat-tab" data-category="Tech" type="button">Tech</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search products…"
+            aria-label="Search products"
+          />
+        </div>
+
+        <button class="cart-btn" id="cart-toggle" type="button" aria-label="Open shopping cart" aria-controls="cart-drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7Z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">New Season · Curated Essentials</p>
+          <h1>Thoughtful goods for everyday life.</h1>
+          <p class="hero-subtitle">
+            Minimalist apparel, homeware, and desk tech designed to last. Free shipping on orders over $100.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Shop Collection</a>
+            <button type="button" class="btn btn-ghost" id="hero-featured-btn">View Featured</button>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="Store highlights">
+          <div class="stat-card">
+            <strong>8+</strong>
+            <span>Curated items</span>
+          </div>
+          <div class="stat-card">
+            <strong>Free</strong>
+            <span>Shipping $100+</span>
+          </div>
+          <div class="stat-card">
+            <strong>30-day</strong>
+            <span>Easy returns</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div>
+            <h2 class="section-title" id="catalog-heading">All Products</h2>
+            <p class="result-count" id="result-count">Showing 8 items</p>
+          </div>
+
+          <div class="toolbar-controls">
+            <label for="sort-select" class="sr-only">Sort products</label>
+            <select id="sort-select" class="sort-select">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+        <div class="empty-state hidden" id="empty-state">
+          <p>No products matched your current filter.</p>
+          <button type="button" class="btn btn-ghost" id="reset-filters-btn">Reset filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-text">SHOP</span>
+        <p class="footer-note">Starter e-commerce storefront built with HTML, CSS, and vanilla JavaScript.</p>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year"></span> SHOP</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="backdrop hidden" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Your Cart <span class="drawer-count" id="drawer-count">(0)</span></h2>
+      <button type="button" class="icon-btn" id="cart-close" aria-label="Close shopping cart">✕</button>
+    </div>
+
+    <div class="shipping-banner" id="shipping-banner">
+      <p id="shipping-text">Add $100.00 more for free shipping.</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shipping-progress" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">$0.00</strong>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span id="cart-shipping">$0.00</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-primary btn-block" id="checkout-btn" disabled>Checkout</button>
+        <button type="button" class="btn btn-text" id="clear-cart-btn">Clear cart</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close product details">✕</button>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-body">
+        <p class="eyebrow" id="modal-category"></p>
+        <h2 id="modal-title"></h2>
+        <div class="modal-meta">
+          <span class="modal-price" id="modal-price"></span>
+          <span class="modal-rating" id="modal-rating"></span>
+        </div>
+        <p class="modal-desc" id="modal-desc"></p>
+        <ul class="modal-highlights" id="modal-highlights"></ul>
+        <button type="button" class="btn btn-primary btn-block" id="modal-add-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal hidden" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal-backdrop" id="checkout-backdrop"></div>
+    <div class="modal-card modal-card-narrow">
+      <div class="modal-confirm">
+        <div class="confirm-badge" aria-hidden="true">✓</div>
+        <h2 id="checkout-title">Order confirmed</h2>
+        <p id="checkout-summary">Thanks for shopping with us! This is a demo checkout.</p>
+        <button type="button" class="btn btn-primary btn-block" id="checkout-done-btn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
